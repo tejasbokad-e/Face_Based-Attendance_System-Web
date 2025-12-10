@@ -1,63 +1,112 @@
-# 人脸识别考勤系统需求文档
+Facial Recognition Attendance System Requirements Document
+1. System Overview
+1.1 System Name
+Facial Recognition Attendance Management System
 
-## 1. 系统概述
+1.2 System Description
+A full-stack website based on Next.js and Python that implements student attendance management through facial recognition technology. The system is restricted to administrator login only and supports student registration, model training, automatic attendance, data management, and export functions.
 
-### 1.1 系统名称
-人脸识别考勤管理系统
+1.3 Technology Stack
+Frontend: Next.js, ShadCN UI
 
-### 1.2 系统描述
-基于 Next.js 和 Python 的全栈网站，通过人脸识别技术实现学生考勤管理。系统仅限管理员登录使用，支持学生注册、模型训练、自动考勤、数据管理和导出功能。
-\n### 1.3 技术栈
-- 前端：Next.js、ShadCN UI\n- 后端：Python\n- 数据库：SQL
-- 其他：人脸识别模型、摄像头调用
+Backend: Python
 
-## 2. 核心功能
+Database: SQL
 
-### 2.1 管理员登录
-- 系统仅允许管理员账号登录访问
-- 未登录用户无法访问任何功能页面
-\n### 2.2 学生注册与模型训练
-- 管理员可注册新学生，需填写以下信息：
-  +姓名
-  + 班级
-  + 学号
-  + 准考证号
-  + 其他必要信息
-- 注册时需通过摄像头采集学生人脸照片：
-  + 最少采集 30-50 张照片用于模型训练
-  + 实时显示摄像头预览画面
-  + 照片存储在以准考证号命名的文件夹中（如：{admission_no}）
-- 模型训练完成后进行准确率验证：
-  + 准确率低于 80%：显示错误提示，要求重新注册
-  + 准确率达到或超过 80%：允许注册成功
+Others: Facial recognition model, camera access
 
-### 2.3 考勤打卡\n- 管理员可通过摄像头进行考勤：
-  + 实时显示摄像头预览画面\n  + 识别到人脸后，在人脸周围绘制方框
-  + 显示识别出的学生姓名和学号
-  + 自动记录考勤时间和日期
-\n### 2.4 学生列表管理
-- 显示所有已注册学生的信息列表，包含：
-  + 姓名
-  + 班级
-  + 学号
-  + 准考证号
-- 提供筛选功能：
-  + 按班级筛选
-  + 按日期筛选
-  + 其他基础筛选条件
-\n### 2.5 数据查看与导出
-- 支持查看当天考勤数据
-- 支持导出全部考勤数据为 Excel 表格，包含以下列：
-  + 姓名
-  + 班级
-  + 学号\n  + 准考证号
-\n## 3. 数据存储\n
-### 3.1 数据库\n- 使用 SQL 数据库存储学生信息和考勤记录
-\n### 3.2 文件存储
-- 学生训练照片存储在以准考证号命名的文件夹中
-- 根据需要创建相应的文件夹结构
+2. Core Functions
+2.1 Administrator Login
+The system only allows administrator accounts to log in and access
 
-## 4. 设计风格
-- 采用 ShadCN UI 组件库\n- 整体风格：极简主义、简洁现代
-- 配色方案：以中性色为主（如白色、浅灰、深灰），搭配少量品牌色作为强调\n- 布局方式：卡片式布局，内容层次分明
-- 视觉细节：适度圆角、柔和阴影、清晰边框，保持视觉统一性
+Unlogged-in users cannot access any functional pages
+
+2.2 Student Registration and Model Training
+Administrators can register new students, requiring the following information:
+
+Name
+
+Class
+
+Student ID
+
+Admission number
+
+Other necessary information
+
+During registration, capture student facial photos via camera:
+
+Capture at least 30-50 photos for model training
+
+Real-time display of camera preview
+
+Photos stored in folders named by admission number (e.g., {admission_no})
+
+After model training, perform accuracy verification:
+
+Accuracy below 80%: Display error message, require re-registration
+
+Accuracy at or above 80%: Allow successful registration
+
+2.3 Attendance Check-in
+Administrators can perform attendance via camera:
+
+Real-time display of camera preview
+
+Draw a box around detected faces
+
+Display recognized student's name and student ID
+
+Automatically record attendance time and date
+
+2.4 Student List Management
+Display list of all registered students with information including:
+
+Name
+
+Class
+
+Student ID
+
+Admission number
+
+Provide filtering functions:
+
+Filter by class
+
+Filter by date
+
+Other basic filtering conditions
+
+2.5 Data Viewing and Export
+Support viewing attendance data for the current day
+
+Support exporting all attendance data to Excel table, including the following columns:
+
+Name
+
+Class
+
+Student ID
+
+Admission number
+
+3. Data Storage
+3.1 Database
+Use SQL database to store student information and attendance records
+
+3.2 File Storage
+Student training photos stored in folders named by admission number
+
+Create appropriate folder structure as needed
+
+4. Design Style
+Use ShadCN UI component library
+
+Overall style: Minimalist, clean modern
+
+Color scheme: Primarily neutral colors (white, light gray, dark gray), with minimal brand colors for emphasis
+
+Layout: Card-based layout with clear content hierarchy
+
+Visual details: Moderate rounded corners, soft shadows, clear borders, maintaining visual consistency
